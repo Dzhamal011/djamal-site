@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="https://jamal-entrepreneur.netlify.app">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Джамал | Предприниматель — все контакты</title>
+  <meta name="description" content="Все мои контакты и соцсети в одном месте. Свяжись со мной за 1 клик.">
+  <meta property="og:title" content="Джамал | Предприниматель">
+  <meta property="og:description" content="Все мои контакты и соцсети в одном месте. Свяжись со мной за 1 клик.">
+  <meta property="og:image" content="https://jamal-entrepreneur.netlify.app/og-image.png">
+  <meta property="og:url" content="https://jamal-entrepreneur.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --accent: #00ff88;
+      --accent-dim: rgba(0, 255, 136, 0.15);
+      --text: #f5f5f5;
+      --text-muted: #9a9a9a;
+      --card: #141414;
+      --avatar: #3a3a3a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 5vw, 1.5rem);
+    }
+
+    main {
+      width: 100%;
+      max-width: 420px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: clamp(96px, 28vw, 120px);
+      height: clamp(96px, 28vw, 120px);
+      border-radius: 50%;
+      background: var(--avatar);
+      margin: 0 auto 1.25rem;
+      border: 3px solid var(--accent-dim);
+      box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.35rem, 4.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      color: var(--text-muted);
+      line-height: 1.45;
+      max-width: 280px;
+      margin-inline: auto;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.95rem 1.25rem;
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .link-btn i {
+      font-size: 1.15rem;
+      color: var(--accent);
+      width: 1.25rem;
+      text-align: center;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 255, 136, 0.35);
+      background: rgba(0, 255, 136, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 255, 136, 0.12);
+      color: #fff;
+    }
+
+    .link-btn:active {
+      transform: translateY(0);
+    }
+
+    .link-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 380px) {
+      .link-btn {
+        padding: 0.85rem 1rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    .share-btn {
+      position: fixed;
+      top: max(1rem, env(safe-area-inset-top, 0px));
+      right: max(1rem, env(safe-area-inset-right, 0px));
+      z-index: 1000;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(20, 20, 20, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .share-btn:hover {
+      background: rgba(0, 255, 136, 0.22);
+      border-color: rgba(0, 255, 136, 0.5);
+      color: #5cffaa;
+      box-shadow: 0 4px 24px rgba(0, 255, 136, 0.18);
+    }
+
+    .share-btn:active {
+      transform: scale(0.96);
+    }
+
+    .share-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+  </style>
+</head>
+<body>
+  <button type="button" class="share-btn" aria-label="Поделиться" title="Поделиться">
+    <i class="fa-solid fa-share-alt" aria-hidden="true"></i>
+  </button>
+
+  <main>
+    <div class="profile">
+      <div class="avatar" role="img" aria-label="Аватар"></div>
+      <h1>Джамал</h1>
+      <p class="tagline">Предприниматель</p>
+    </div>
+
+    <nav class="links" aria-label="Ссылки">
+      <a class="link-btn" href="https://t.me/C_h_e_r_k_e_s_011" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</a>
+      <a class="link-btn" href="https://www.instagram.com/D.TUTARISH/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+      <a class="link-btn" href="#"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      <a class="link-btn" href="https://wa.me/79182219677" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+      <a class="link-btn" href="#"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Портфолио</a>
+    </nav>
+  </main>
+
+  <footer>© 2025</footer>
+
+  <script>
+    (function cleanAddressBar() {
+      try {
+        var p = window.location.protocol;
+        if (p !== 'http:' && p !== 'https:') return;
+        var u = new URL(window.location.href);
+        if (!u.search && !u.hash) return;
+        var path = u.pathname;
+        if (!path || path === '') path = '/';
+        window.history.replaceState(window.history.state, document.title, path);
+      } catch (e) { /* opaque origins или запрет replaceState */ }
+    })();
+
+    document.querySelectorAll('.link-btn[href="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+      });
+    });
+
+    // Кнопка поделиться — работает с https
+    const shareButton = document.querySelector('.share-btn, [aria-label="Поделиться"], .fa-share-alt, button:has(.fa-share-alt)');
+    if (shareButton) {
+      shareButton.onclick = function () {
+        const siteUrl = 'https://jamal-entrepreneur.netlify.app';
+        navigator.clipboard.writeText(siteUrl);
+        alert('Ссылка скопирована: ' + siteUrl);
+        return false;
+      };
+    }
+  </script>
+</body>
+</html>
